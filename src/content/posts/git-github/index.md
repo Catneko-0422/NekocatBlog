@@ -1,14 +1,13 @@
 ---
 title: "Git 與 GitHub 使用教學入門"
 published: 2025-07-01
-description: "Quick guide to Git and GitHub"
+description: "Git 與 GitHub 的基本概念、常用指令與分支操作"
 image: "./cover.jpg"
 tags: ["git", "github", "version-control"]
 category: "dev-tools"
 draft: false
 ---
 
-# Git 與 GitHub 使用教學入門
 想要團隊協作、版本控制、上傳作品到雲端，Git 跟 GitHub 絕對是你的好幫手，不管你是程式開發、寫報告、管理專案，這些工具都能大大提升效率
 
 ## Git 是什麼？
@@ -23,10 +22,10 @@ Git 是一個「版本控制系統」，就像你寫作業每改一版就存一�
 GitHub 是基於 Git 的雲端平台，提供：
 - 免費備份程式碼
 - 線上展示作品
-- 團隊一起開發、拉請求（PR）
+- 團隊一起開發、發 Pull Request（PR）
 - 個人作品集平台
 
-# 安裝與設定 Git
+## 安裝與設定 Git
 1️⃣ 安裝 Git
 [前往 Git 官網下載](https://git-scm.com/downloads)
 
@@ -77,7 +76,7 @@ git push -u origin main
 ## 分支控制教學
 
 ### 常見分支策略：
-- `main`: 穩定版、部屬用
+- `main`: 穩定版、部署用
 - `dev`: 開發版、測試中
 - `feature/功能名稱`: 功能開發分支
 - `hotfix/修正內容`: 緊急修復分支
@@ -89,8 +88,8 @@ git push -u origin main
 |----------------------------------|---------------------------------------|
 | `git branch`                     | 查看目前所有分支                       |
 | `git branch 分支名`               | 新增分支                              |
-| `git checkout 分支名`             | 切換分支                              |
-| `git checkout -b 分支名`          | 新增並切換分支                         |
+| `git switch 分支名`               | 切換分支（舊寫法 `git checkout`）      |
+| `git switch -c 分支名`            | 新增並切換分支（舊寫法 `checkout -b`） |
 | `git merge 分支名`                | 將指定分支合併到目前分支                |
 | `git branch -d 分支名`            | 刪除分支(已合併)                       |
 | `git push origin 分支名`          | 上傳分支到GitHub                      |
@@ -99,7 +98,7 @@ git push -u origin main
 
 ### 分支操作流程:
 ```shell
-git checkout -b feature/new-ui # 建立功能分支
+git switch -c feature/new-ui # 建立功能分支
 # 開發中，修改檔案...
 git add .
 git commit -m "完成新UI功能"
@@ -107,7 +106,7 @@ git push origin feature/new-ui # 上傳到github
 ```
 開發完成後，切回主分支合併:
 ```shell
-git checkout main
+git switch main
 git pull # 確保主分支最新
 git merge feature/new-ui
 git push origin main
@@ -127,5 +126,5 @@ git push origin main
 |----------------------------------|---------------------------------------|
 | commit 忘記加檔案                 | 補上`git add`，再用`git commit --amend`|
 | 不想被版本控制的檔案               | 新增`.gitignore`檔案                   |
-| 改壞想回到上個版本                 | `git checkout` 檔案名 或`git reset`    |
+| 改壞想回到上個版本                 | `git restore 檔名` 或 `git reset`      |
 ---

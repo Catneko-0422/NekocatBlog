@@ -1,28 +1,19 @@
 ---
 title: "Docker 使用教學"
 published: 2025-07-02
-description: "Quick guide to using Docker"
+description: "Docker 的基本概念、常用指令與 Dockerfile 入門"
 image: "./cover.jpg"
 tags: ["docker", "container", "devops"]
 category: "dev-tools"
 draft: false
 ---
 
-# Docker教學
 Containers as a Service ( CaaS ) - 容器如同服務
 Docker 是一個開源專案，出現於 2013 年初，最初是 Dotcloud 公司內部的 Side-Project。
 它基於 Google 公司推出的 Go 語言實作。（ Dotcloud 公司後來改名為 Docker ）
 
-# 目錄
-- 什麼是Docker
-- 基本介紹 - 映像檔、容器、倉庫
-- Dockerfile 說明
-- 進階應用 - docker compose
-- 進階應用 - docker machine
-- 實際案例
-
 ## 什麼是Docker
-Docker 是一種容器化技術，可以讓你將應用程式、環境、相依套件一起打包成一個可攜帶、可重複部署的容器（Container），確保在任何地方運行時都有相同的行為。
+Docker 是一種容器化技術，可以讓你將應用程式、環境、相依套件一起打包成一個可攜帶、可重複部署的容器（Container），確保在任何地方執行時都有相同的行為。
 簡單來說，Docker 就像把應用程式放進一個盒子裡，這個盒子裡有你需要的所有東西，去哪都可以直接用，解決「我這邊跑得好好的，怎麼你那邊就出錯」的問題。
 
 ## 基本介紹
@@ -49,9 +40,9 @@ Docker 是一種容器化技術，可以讓你將應用程式、環境、相依�
 ## 指令說明 - 安裝、指令
 
 ### 安裝Docker
-[Get started with Docker for Mac](https://docs.docker.com/desktop/setup/sign-in/)
-[Get started with Docker for Windows](https://docs.docker.com/desktop/setup/sign-in/)
-[Docker Toolbox overview](https://docs.docker.com/retired/)
+[Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
+[Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+[Install Docker Engine on Linux](https://docs.docker.com/engine/install/)
 
 ### Image 映像檔 常用指令
 | 指令               | 說明 | 範例                            |
@@ -65,7 +56,7 @@ Docker 是一種容器化技術，可以讓你將應用程式、環境、相依�
 | `login`           | 登入 | docker login docker.okborn.com   |
 | `push`            | 上傳 | docker push                      |
 
-##### Search 搜尋 Centos 映像檔
+#### Search 搜尋 Centos 映像檔
 ```shell
 $ docker search centos
 NAME                                DESCRIPTION                                    STARS     OFFICIAL   AUTOMATED
@@ -84,7 +75,7 @@ STARS:社群給予的星星數，越高越熱門
 OFFICIAL:有 OK 表示官方提供的映像檔
 AUTOMATED:有 OK 表示自動化構建的映像檔
 
-##### 顯示目前本機的 Images 列表
+#### 顯示目前本機的 Images 列表
 ```shell
 $ docker images
 
@@ -104,7 +95,7 @@ IMAGE ID：映像檔唯一識別碼
 CREATED：映像檔建立時間
 SIZE：映像檔大小
 
-##### 啟動容器
+#### 啟動容器
 ```shell
 $ docker run -ti centos /bin/bash
 [root@d3f1a2b4c5d6 /]# cat /etc/redhat-release
@@ -122,7 +113,7 @@ docker run：啟動容器
 -v：資料對應(host folder:container folder)
 --name：設定容器名稱
 
-** 在執行RUN 映像檔時，如果沒有下載會先下載在執行 **
+**在執行 run 時，如果映像檔還沒下載，會先下載再執行**
 
 rmi : 刪除映像檔前要先移除所有Container
 build : 使用build 指令時要先切換到Dockerfile 目錄下面
@@ -131,16 +122,16 @@ build : 使用build 指令時要先切換到Dockerfile 目錄下面
 | 指令                 | 說明                  | 範例                          |
 |----------------------|----------------------|-------------------------------|
 | `run`                | 新建或啟動            | docker run -d centos          |
-| `start [Contain ID] `| 啟動                 | docker start a469b9226fc8     |
-| `stop [Contain ID]`  | 停止                 | docker stop a469b9226fc8      | 
-| `rm [Contain ID]`    | 刪除                 | docker rm a4                  |
+| `start [Container ID] `| 啟動                 | docker start a469b9226fc8     |
+| `stop [Container ID]`  | 停止                 | docker stop a469b9226fc8      | 
+| `rm [Container ID]`    | 刪除                 | docker rm a4                  |
 | `ps -a`              | 列表                 | docker ps -a                  |
-| `logs [Contain ID]`  | 查看容器內的資訊      | docker logs -f a4             |
-| `exec [Contain ID]`  | 進入容器(開新console) | docker exec -ti a4 /bin/bash  |
+| `logs [Container ID]`  | 查看容器內的資訊      | docker logs -f a4             |
+| `exec [Container ID]`  | 進入容器(開新console) | docker exec -ti a4 /bin/bash  |
 | `attach`             | 進入容器(退出停止容器) | docker attach a4               |
 | `inspect`            | 查看                  | docker inspect a4            |
 
-##### 啟動一個 Container 並且執行 ping google.com
+#### 啟動一個 Container 並且執行 ping google.com
 ```shell
 $ docker run centos ping google.com
 PING google.com (142.250.200.78) 56(84) bytes of data.
@@ -149,7 +140,7 @@ PING google.com (142.250.200.78) 56(84) bytes of data.
 ...
 ```
 
-##### 使用 查看 Container 指令
+#### 使用 查看 Container 指令
 ```shell
 $ docker ps 
 CONTAINER ID   IMAGE          COMMAND       CREATED         STATUS         PORTS     NAMES
@@ -169,12 +160,12 @@ ps : 參數說明 or docker ps --help 常用：
 CONTAINER ID：容器ID
 IMAGE：映像檔名稱
 COMMAND：執行指令
-CREATED：創建時間
+CREATED：建立時間
 STATUS：容器狀態
-POSTS：開啟的Port號
+PORTS：開啟的 Port 號
 NAMES：容器名稱
 
-##### 顯示容器的 log
+#### 顯示容器的 log
 ```shell
 $ docker logs -f 8a
 172.17.0.1 - - [02/Jul/2025:11:00:15 +0000] "GET / HTTP/1.1" 200 612 "-" "Mozilla/5.0"
@@ -187,7 +178,7 @@ $ docker logs -f 8a
 docker logs：查看容器日誌
 -f：不會跳出，會一直列印最新的log資訊
 
-##### 進入容器
+#### 進入容器
 ```shell
 $ docker exec -ti 8a /bin/bash
 [root@d1f2a3b4c5d6 /]#
@@ -199,7 +190,7 @@ docker exec：在已啟動的容器內執行指令
 -t：讓Docker分配一個虛擬終端（pseudo-tty）並綁定到容器的標準輸入上
 -e：設定環境變數(AAA=BBB)
 
-##### 查看容器資訊
+#### 查看容器資訊
 ```shell
 $ docker inspect 8a
 [
@@ -251,7 +242,7 @@ $ docker inspect 8a
 | `export` | 匯出      | docker export 7691a814370e > ubuntu.tar |
 | `import` | 匯入      | cat ubuntu.tar sudo docker import - test/ubuntu:v1.0 |
 
-##### 對容器存檔
+#### 對容器存檔
 ```shell
 $ docker commit 96 aaa:v1
 sha256:5c9f90061b8802ac0b24d2bbab56305551304e6cbdc5d3bda1f5d2df12379d89
@@ -260,7 +251,7 @@ REPOSITORY          TAG         IMAGE ID            CREATED         SIZE
 aaa                 v1          5c9f90061b88        3 seconds ago   188MB
 ```
 
-##### 對映像檔打標籤
+#### 對映像檔打標籤
 ```shell
 $ docker tag centos aaa asia.gcr.io/joyi-205504/aaa:v1
 $ docker images
@@ -269,13 +260,13 @@ asia.gcr.io/joyi-205504/aaa v1          5c9f90061b88        3 seconds ago   188M
 aaa                         v1          5c9f90061b88        3 seconds ago   188MB
 ```
 
-##### 上傳到 GCP Registry
+#### 上傳到 GCP Registry
 ```shell
 $ gcloud docker -- push  asia.gcr.io/joyi-205504/aaa:v1
 ```
 
 ### 其他常用指令
-##### 刪除
+#### 刪除
 ```shell
 $ docker rmi `docker images|grep sele |awk '{print $3}'`
 ```
@@ -402,8 +393,8 @@ CMD /usr/sbin/nginx
 |-------------------------------------------------|-------------------------|-------------------------------|
 | `FORM:`                                         | 映像檔來源               | FROM python:3.5                   |
 | `MAINTAINER`                                    | 維護者訊息               | MAINTAINER docker_user docker_user@email.com |
-| `RUN`                                           | 創建映像檔時執行動作      | RUN apt-get -y update && apt-get install -y supervisor      | 
-| `RUN ["executable", "param1", "param2"]`        | 創建映像檔時執行動作      | RUN ["/bin/bash", "-c", "echo hello"] |
+| `RUN`                                           | 建立映像檔時執行動作      | RUN apt-get -y update && apt-get install -y supervisor      | 
+| `RUN ["executable", "param1", "param2"]`        | 建立映像檔時執行動作      | RUN ["/bin/bash", "-c", "echo hello"] |
 | `CMD command param1 param2`                     | 啟動容器時執行的命令      | CMD pserve development.ini |
 | `CMD ["executable","param1","param2"]`          | 啟動容器時執行的命令      |  |
 | `CMD ["param1","param2"]`                       | 啟動容器時執行的命令     |  |
@@ -414,12 +405,12 @@ CMD /usr/sbin/nginx
 | `ENTRYPOINT command param1 param2`              | 指定容器啟動後執行的命令 |  |
 | `ENTRYPOINT ["executable", "param1", "param2"]` | 指定容器啟動後執行的命令 | ENTRYPOINT ["/docker-entrypoint.sh"] |
 | `VOLUME ["/data"]`                              | 掛載資料卷              | VOLUME /var/lib/postgresql/data |
-| `USER daemon`                                   | 指定運行使用者          | RUN groupadd -r postgres && useradd -r -g postgres postgres |
+| `USER daemon`                                   | 指定執行使用者          | RUN groupadd -r postgres && useradd -r -g postgres postgres |
 | `WORKDIR /path/to/workdir`                      | 指定工作目錄            | WORKDIR /usr/src/app |
 | `ONBUILD [INSTRUCTION]`                         | 基底映像檔建立時執行     | ONBUILD COPY . /usr/src/app |
 
 RUN 當命令較長時可以使用 \ 來換行。
-RUN : 在 shell 終端中運行命令，即 /bin/sh -c；
+RUN : 在 shell 終端中執行命令，即 /bin/sh -c；
 RUN ["executable", "param1", "param2"] : 使用 exec 執行。
 
 CMD 指定啟動容器時執行的命令， 每個 Dockerfile 只能有一條 CMD 命令 。

@@ -8,8 +8,6 @@ category: "automation"
 draft: false
 ---
 
-# 使用 n8n 打造一個個人新聞通知平台
-
 每天花時間瀏覽各個新聞網站、Tech Blog 很耗時？
 讓 **n8n** 幫你自動抓取感興趣的內容，直接推送到手機或 Discord，打造專屬於你的個人新聞台。
 
@@ -46,7 +44,7 @@ docker run -it --rm \
 
 > 如果要長期運作，建議用 `docker-compose` 並加上資料庫與持久化設定，參考[官方 Docker 文件](https://docs.n8n.io/hosting/installation/docker/)。
 
-以下可以參考我的長期運作做法。我在伺服器內建立一個 `n8n` 專門的資料夾，裡面只放一個 `docker-compose.yml` 設定文件(如果是windows用戶可以建在你自己喜歡的位置)：
+以下可以參考我的長期運作做法。我在伺服器內建立一個 `n8n` 專門的資料夾，裡面只放一個 `docker-compose.yml` 設定檔（如果是windows使用者可以建在你自己喜歡的位置）：
 
 ```bash
 nekocat@ubuntuserver:~$ tree n8n/
@@ -109,7 +107,7 @@ sudo apt install -y docker.io docker-compose-plugin
 sudo systemctl enable --now docker
 ```
 
-如果是 **Windows** 用戶，建議安裝 [Docker Desktop](https://www.docker.com/products/docker-desktop/)：
+如果是 **Windows** 使用者，建議安裝 [Docker Desktop](https://www.docker.com/products/docker-desktop/)：
 
 1. 前往官網下載安裝檔
 2. 安裝過程中會自動啟用 WSL2（Windows Subsystem for Linux），請按提示完成
@@ -237,14 +235,14 @@ Aggregate將Merge節點的分散資料打包成一個item
 
 ## 步驟 4：用 Aggregate 打包資料
 
-Merge 後的資料是分散的多個 item，要用 **Item Lists** 節點（舊版叫 Aggregate）打包成一個大包，方便丟給 AI 處理：
+Merge 後的資料是分散的多個 item，要用 **Aggregate** 節點（舊版是 Item Lists 節點裡的 Aggregate 功能）打包成一個大包，方便丟給 AI 處理：
 
-1. 搜尋 `Item Lists` 並選擇 **Item Lists**
-2. **Operation** 選擇 `Aggregate`
-3. **Aggregate Options** 選擇 `All Item Data`
-4. **Field to Aggregate** 填 `title` 和 `link`（用逗號分隔）
+1. 搜尋 `Aggregate` 並選擇 **Aggregate**
+2. **Aggregate** 選擇 `All Item Data (Into a Single List)`
+3. **Put Output in Field** 填 `data`
+4. **Include** 選擇 `All Fields`
 
-這樣會把所有文章的標題和連結打包成一個 item。
+這樣會把所有文章打包成一個 item，文章都放在 `data` 陣列裡，下一步可以取出每篇的 `title` 和 `link`。
 
 ![aggregate_node](./aggregate_node.png)
 
@@ -256,7 +254,7 @@ Merge 後的資料是分散的多個 item，要用 **Item Lists** 節點（舊�
 
 1. 搜尋 `Gemini` 並選擇 **Google Gemini**
 2. 先建立 **Credential**：去 [Google AI Studio](https://aistudio.google.com/app/apikey) 申請 API Key
-3. **Model** 選擇 `gemini-1.5-flash`（速度快且便宜）
+3. **Model** 選擇 `models/gemini-flash-latest`（一律使用最新的 Flash 模型，速度快且便宜）
 4. **Prompt** 設計如下（共三個欄位）：
 
 **System Instruction:**
@@ -376,7 +374,7 @@ return chunks;
 | 每周自動執行 | Schedule Trigger |
 | 抓取新聞 | RSS Read |
 | 合併多個來源 | Merge |
-| 打包資料 | Item Lists (Aggregate) |
+| 打包資料 | Aggregate |
 | AI 整理重點 | Google Gemini |
 | 格式轉換 | Code (JavaScript) |
 | 發送通知 | Discord / Telegram |

@@ -1,18 +1,17 @@
 ---
 title: "PostgreSQL 使用教學入門"
 published: 2025-08-05
-description: "Basic PostgreSQL usage tutorial"
+description: "安裝 PostgreSQL 與 pgAdmin，並用 SQL 建立資料表、新增與查詢資料"
 image: "./cover.jpg"
 tags: ["postgresql", "sql", "database"]
 category: "backend"
 draft: false
 ---
 
-# PostgreSQL 使用教學入門
 我們希望能夠用一套完善的資料庫管理系統（DBMS，全稱 Database Management System）來處理資料在電腦上的保存問題，資料庫管理系統顧名思義就是用來管理資料儲存相關操作的事情，那一般常見的有支援 SQL （Structured Query Language）語法管理的資料庫，以及所謂的 NoSQL 資料庫。在我們的應用中，由於只是做一個簡單教學，所以其實用哪套資料庫系統都可以。但是如果今天你的應用比較複雜，或是對資料存取有特殊需求的話，可能就會需要比較一下各個資料庫的優缺點來決定要使用哪套資料庫。
 
-# PostgreSQL 資料庫系統
-PostgreSQL 是一套強大且開源的資料庫，支援 SQL 語法進行資料操作。在我們今天的使用上除了會使用 UI 來對資料庫進行操作外，也會稍微使用到一些 SQL 語法去讓 PostgreSQL 執行看看。我在使用 SQL 語法的使用會稍微解釋一下，如果想要先了解一下 SQL 語法的話也可以先找詳細的教學來看，在這裡會先列出一些簡單的語法。首先，我們就先來安裝它吧！
+## PostgreSQL 資料庫系統
+PostgreSQL 是一套強大且開源的資料庫，支援 SQL 語法進行資料操作。在我們今天的使用上除了會使用 UI 來對資料庫進行操作外，也會稍微使用到一些 SQL 語法去讓 PostgreSQL 執行看看。我在使用 SQL 語法的時候會稍微解釋一下，如果想要先了解一下 SQL 語法的話也可以先找詳細的教學來看，在這裡會先列出一些簡單的語法。首先，我們就先來安裝它吧！
 
 首先先點進官網下載頁面，裡面會看到各個平台的下載點（下圖紅框處）。
 [前往 PostgreSQL 官網下載](https://www.postgresql.org/download/)
@@ -30,7 +29,7 @@ PostgreSQL 是一套強大且開源的資料庫，支援 SQL 語法進行資料�
 
 灌好後，即可打開 `pgAdmin` 軟體來使用剛灌好的資料庫了！
 
-# 創建第一個資料庫
+## 建立第一個資料庫
 打開 `pgAdmin` 後，會跳出瀏覽器來到管理 PostgreSQL 的頁面，首先會跳出一個設定 `Master Password` 的視窗，這個密碼是 `pgAdmin` 用來加密儲存你用 `pgAdmin` 輸入的資訊，以方便你在 `pgAdmin` 上的操作。
 
 接著點擊左方安裝的 PostgreSQL，這時會跳出輸入超級管理員 `postgres` 的密碼的視窗，輸入你安裝時所輸入的密碼即可登入進去。
@@ -38,20 +37,20 @@ PostgreSQL 是一套強大且開源的資料庫，支援 SQL 語法進行資料�
 進去之後，就會看到左邊列表裡面有一大堆東西，在這裡就只看我們會用到的東西即可，其餘的東西暫時你可以先不管它，如果你有興趣的話可以再自行慢慢研究看看。底下最上層圈起來的紅框就是 `Database`，每個 `Database` 裡面可以有多個 `Schema`，而每個 Schema 其實就是多個 `Table` 的集合，而這個 `Table` 就是用來儲存資料的表格。
 ![poadmin_sidebar](./poadmin_sidebar.png)
 
-不同的服務我們會各自創建不同的 `Database` 去讓這些服務可以分別去使用，讓它們操作資料的時候不會互相影響到對方。而每個 `Database` 可以再根據存放的資料利用 `Schema` 去進行分類，預設會有一個叫做 `public` 的 `Schema`。最後，存放的資料就是存在 `Table` 之中，`Table` 有點類似於我們在試算表中用到的表格，只是它對於每一欄的欄位可以命名且可以限制它能存放的資料型態為何。
+不同的服務我們會各自建立不同的 `Database` 去讓這些服務可以分別去使用，讓它們操作資料的時候不會互相影響到對方。而每個 `Database` 可以再根據存放的資料利用 `Schema` 去進行分類，預設會有一個叫做 `public` 的 `Schema`。最後，存放的資料就是存在 `Table` 之中，`Table` 有點類似於我們在試算表中用到的表格，只是它對於每一欄的欄位可以命名且可以限制它能存放的資料型態為何。
 
-那首先先讓我們在這裡面創建一個測試用的 `Database`，對 `Databases (x)` 這個地方點選右鍵，會出現 `Create` 這個選項，裡面有 `Database...` 這個選項可以點擊。
+那首先先讓我們在這裡面建立一個測試用的 `Database`，對 `Databases (x)` 這個地方點選右鍵，會出現 `Create` 這個選項，裡面有 `Database...` 這個選項可以點擊。
 ![create_database](create_database.png)
 
-接著會跳出創建資料庫的設定視窗，填上名稱即可。
+接著會跳出建立資料庫的設定視窗，填上名稱即可。
 ![create_database_index](./create_database_index.png)
 
-創建後就會在列表內看到你的 `Database` 了！
+建立後就會在列表內看到你的 `Database` 了！
 ![you_create_database](./you_create_database.png)
 
-# 使用 SQL 語法操作資料庫
+## 使用 SQL 語法操作資料庫
 
-在這裡開始我們將使用簡單的 SQL 語法去對資料庫進行操作，在介面上執行 SQL 語法的方式是，先對你所創建的 `Database` 按右鍵，裡面會有個選項叫做 `Query Tool...`，點擊下去就會跳出可以輸入 SQL 語法執行的頁面。
+在這裡開始我們將使用簡單的 SQL 語法去對資料庫進行操作，在介面上執行 SQL 語法的方式是，先對你所建立的 `Database` 按右鍵，裡面會有個選項叫做 `Query Tool...`，點擊下去就會跳出可以輸入 SQL 語法執行的頁面。
 ![query_tool](./query_tool.png)
 
 在 Query Tool 的頁面上，上方會是輸入 SQL 語法的區塊，下方會是結果，輸入完 SQL 語法要執行的話就按工具列上的播放鍵即可。
@@ -112,7 +111,7 @@ CREATE TABLE demo_all_types (
 );
 ```
 
-現在我們來定義範例的 `Table` 結構，底下是創建題目 `Table` 結構的語法：
+現在我們來定義範例的 `Table` 結構，底下是建立題目 `Table` 結構的語法：
 ```sql
 CREATE TABLE Problems (
     ProblemId SERIAL PRIMARY KEY,
@@ -142,7 +141,7 @@ CREATE TABLE TestCases (
 
 上面程式碼中的 `integer` 和 `double precision` 分別代表整數型態以及雙倍精度浮點數的型態，而最後面的 `REFERENCES` 則是使這個欄位形成一個 `Foreign Key`，讓 `TestCases` 的 `ProblemId` 欄位資料會對應參考 `Problems` 表格中的 `ProblemId` 欄位資料。
 
-做完上面兩個 SQL 了以後，應該就可以在左方的 Database 裡面看到上面所創建的兩個表格了。
+做完上面兩個 SQL 了以後，應該就可以在左方的 Database 裡面看到上面所建立的兩個表格了。
 ![table_create_ok](./table_create_ok.png)
 
 接下來就可以利用 `INSERT INTO` 和 `SELECT FROM` 的 SQL 語法來新增資料和讀取資料，底下增加一筆之前有看過的 `A + B Problem` 的資料進去當作示範。首先先新增一筆題目資料，使用 `INSERT INTO 表格名稱 (欄位1, 欄位2, ......) VALUES (欄位 1 的值, 欄位 2 的值, ......)` 來增加資料。
@@ -175,7 +174,7 @@ SELECT * FROM Problems INNER JOIN TestCases ON (Problems.ProblemId = TestCases.P
 執行結果如下：
 ![link_problem_to_testcases](./link_problem_to_testcases.png)
 
-# 總結
+## 總結
 最後總結一個PostgreSQL常用的語法
 | 類別        | 語法範例 | 說明 |
 |-------------|----------|------|

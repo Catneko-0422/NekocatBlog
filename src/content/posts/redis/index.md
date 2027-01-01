@@ -1,14 +1,13 @@
 ---
 title: "Redis 使用教學入門"
 published: 2025-08-21
-description: "Basic Redis usage tutorial"
+description: "Redis 的安裝方式、資料型態與常用指令整理"
 image: "./cover.jpg"
 tags: ["redis", "database", "cache"]
 category: "backend"
 draft: false
 ---
 
-# Redis 使用教學入門
 `Redis` 是 `Remote Dictionary Server` 的簡寫，意思為遠端字典Server。
 字典Dictionary 即是`Key-Value`對照表。
 
@@ -23,16 +22,16 @@ Redis存放資料的速度極快，是物理層面上的快，因為**Redis對�
 Redis將資料存放於記憶體中的特點為：讀寫速度比存放於磁碟快、但容量較小，且資料在斷電就揮發(Volatile)不見了（若沒及時寫進磁碟中的話）
 若有**短時間內大量存取**的需求，卻又不想如此頻繁的對硬碟讀寫，這種場合可以使用`Redis資料庫`暫時存放資料，等一段時間後再一齊寫入硬碟裡。
 
-# 安裝Redis
+## 安裝Redis
 Redis與`PostgreSQL`同樣是資料庫，分成Server端與Client端，只是存放資料的形式不同。
 這篇只教windows跟linux還有docker的安裝方式
 
-## Windows 安裝Redis
+### Windows 安裝Redis
 到[Github](https://github.com/tporadowski/redis/releases/tag/v5.0.14.1)下載 .msi安裝檔案，
 接著下一步、勾選加入PATH環境變數
 ![windows_addToPATH](./windows_addToPATH.png)
 
-redis會預設開在6379端口，你也可以改成其他端口
+redis會預設開在6379連接埠，你也可以改成其他連接埠
 ![windows_port_Setting](./windows_port_Setting.png)
 
 預設會將Redis Server開啟成一項 `Windows服務`
@@ -43,7 +42,7 @@ Server端有了，再來啟動一個 `powershell` 來執行 Client端
 $ redis-cli
 ```
 
-## linux安裝redis
+### linux安裝redis
 一般在你的`linux發行版`所使用的套件管理器直接安裝就好了
 安裝好後再用`systemctl enable`就可以了
 
@@ -67,7 +66,7 @@ sudo systemctl enable --now redis
 ```
 安裝完用 systemctl status redis* 檢查服務是否「active (running)」
 
-## Docker 安裝Redis
+### Docker 安裝Redis
 把container命名為redis_test
 ```bash
 $ docker run --name redis_test -d -p 6379:6379 redis
@@ -82,7 +81,7 @@ $ docker exec -it redis_test /bin/bash
 $ docker container rm -f redis_test
 ```
 
-# 使用Redis
+## 使用Redis
 Redis Server端預設使用 6379 port。
 成功啟動Redis Server後的畫面。
 ![start_redis](./start_redis.png)
@@ -100,18 +99,18 @@ PING
 ```
 ![redis_test](./redis_test.png)
 
-# Redis 基本指令：查詢
-## 【Keys 查詢指令】
+## Redis 基本指令：查詢
+### 【Keys 查詢指令】
 如果忘記自己下過哪些變數名稱了？
 可利用KEYS指令，透過 `pattern(正規表達式)` 來查詢。
 ```bash
 > KEYS *
 ```
 Keys指令的時間複雜度為`O(n)`，會佔用Redis單線程、卡到後面讀寫指令，
-在**程式開發、測試時**可以使用，但在大型正式運行的伺服器中千萬別使用`KEYS`相關指令，
+在**程式開發、測試時**可以使用，但在大型正式執行的伺服器中千萬別使用`KEYS`相關指令，
 查詢時若大批的資料湧進會造成堵塞、炸裂。建議改用`SCAN`指令來查詢。
 
-## 【Scan 查詢指令】
+### 【Scan 查詢指令】
 在當前的Redis資料庫中進行迭代。
 一開始先下`SCAN 0`，之後看他回傳的數值 接著繼續SCAN迭代下去。
 ```bash
@@ -123,7 +122,7 @@ Keys指令的時間複雜度為`O(n)`，會佔用Redis單線程、卡到後面�
 ```
 持續步驟直到第一個回傳值為"0"
 
-## 【Type 查詢類型】
+### 【Type 查詢類型】
 忘記這個Key對應到的是甚麼物件類型了？
 查詢test的類型
 ```bash
@@ -134,15 +133,15 @@ Redis鍵值資料庫中也有分格式，常用到的格式有：
 2. 【哈希 Hash、Hashmap】：可存放 Hashmap 或稱Dictionary（Key-Value對照表）。
 3. 【列表 List】：有順序的列表，可從列表左端或右端操作、新增刪除。
 4. 【集合 Set】：存放唯一且不重複的項目。
-5. 【有序集和 Sorted-Set】：存放唯一不重複項目，透過`Score`分數來排序，是個極度有趣的格式。
+5. 【有序集合 Sorted-Set】：存放唯一不重複項目，透過`Score`分數來排序，是個極度有趣的格式。
 
 所有的指令在 Redis官網 都有詳細記載。
 以下會快速導覽、稍微熟悉一下Redis指令用法。
 
-# Redis 基本指令：新增、取得、刪除
-## 【String 數值、字串】
+## Redis 基本指令：新增、取得、刪除
+### 【String 數值、字串】
 雖然是字串，但實際上可以放數字。
-### 【SET 設置】
+#### 【SET 設置】
 設置 test1的值為123
 ```bash
 > SET test1 123
@@ -158,38 +157,38 @@ Redis鍵值資料庫中也有分格式，常用到的格式有：
 > SET test1 "123" EX 10
 ```
 
-### 【INCR、DECR 遞增減】
+#### 【INCR、DECR 遞增減】
 test1加1、test1減1
 ```bash
 > INCR test1
 > DECR test1
 ```
 
-### 【INCRBY、DECRBY 加減法】
+#### 【INCRBY、DECRBY 加減法】
 test1加50、test1減50
 ```bash
 > INCRBY test1 50
 > DECRBY test1 50
 ```
 
-### 【StrLen 字串長度】
+#### 【StrLen 字串長度】
 返回test1字串的長度
 ```bash
 > STRLEN test1
 ```
 
-### 【Append】
+#### 【Append】
 透過append在字尾新增字串hello，接著返回字串總長度
 ```bash
 > APPEND test "hello"
 ```
 
-### 【GET 取得】
+#### 【GET 取得】
 ```bash
 > GET test1
 ```
 
-### 【List 列表】
+#### 【List 列表】
 將a塞入list1之中
 ```bash
 > LPUSH list1 hello
@@ -215,7 +214,7 @@ test1加50、test1減50
 
 若要查看所有元素可使用：`LRANGE list1 0 -1`。 Index -1 代表最後一個項目
 
-## 【Hash、HashMap 哈希表】
+### 【Hash、HashMap 哈希表】
 `Hash`即為 一組Key對應到一組Value
 HSET 設 hash1表裡面的 `h1`鍵 值為123
 ```bash
@@ -240,7 +239,7 @@ HMSET 設置`hashmap`（一次設多個HSET）
 可以用`Serialize` 或 將兩個`Hash Table`當成 `key:value` 對應來達成
 或者使用`ReJSON(Redis JSON)`，可方便儲存`Json`格式
 
-### 【Set 集合】
+#### 【Set 集合】
 `Set 集合`裡面的內容，是唯一且不重複的。
 譬如學生的 **學號**
 ```bash
@@ -254,7 +253,7 @@ HMSET 設置`hashmap`（一次設多個HSET）
 	返回、列出不同的Set
 ```
 
-### 【Sorted-Set 有序集合】
+#### 【Sorted-Set 有序集合】
 有`Score 分數`的集合。
 可以想像成：考完期中考的學生，各自都會對應到一個分數。
 **分數可重複，學生不能重複**
@@ -304,8 +303,8 @@ S00003 也拿到了3分
 > ZINCRBY exam 3 S00001
 ```
 
-# 總結一些常用指令的表格
-## 連線、資料庫、一般操作
+## 總結一些常用指令的表格
+### 連線、資料庫、一般操作
 | 指令                     | 作用              | 常用參數/選項                              | 範例                    |
 | ---------------------- | --------------- | ------------------------------------ | --------------------- |
 | `PING`                 | 健康檢查            |                                      | `PING` → `PONG`       |
@@ -317,7 +316,7 @@ S00003 也拿到了3分
 | `DBSIZE`               | 目前 DB key 數     |                                      | `DBSIZE`              |
 | `QUIT`                 | 關閉連線            |                                      | `QUIT`                |
 
-## Key 與到期（TTL）
+### Key 與到期（TTL）
 | 指令                       | 作用                   | 常用參數/選項                 | 範例                                 |
 | ------------------------ | -------------------- | ----------------------- | ---------------------------------- |
 | `EXISTS key [key ...]`   | key 是否存在             |                         | `EXISTS a b`                       |
@@ -332,7 +331,7 @@ S00003 也拿到了3分
 | `COPY`                   | 複製 key               | `DB n`、`REPLACE`        | `COPY a b REPLACE`                 |
 | `DUMP` / `RESTORE`       | 序列化 / 還原             | `REPLACE`、`TTL ms`      | `DUMP a` → `RESTORE a2 0 "<blob>"` |
 
-## String（字串/數值）
+### String（字串/數值）
 | 指令                      | 作用        | 常用參數/選項                                     | 範例                                    |
 | ----------------------- | --------- | ------------------------------------------- | ------------------------------------- |
 | `SET`                   | 設值        | `EX/PX`、`EXAT/PXAT`、`NX/XX`、`KEEPTTL`、`GET` | `SET k v EX 10 NX`；`SET k v GET`      |
@@ -347,7 +346,7 @@ S00003 也拿到了3分
 | `SETRANGE` / `GETRANGE` | 局部覆寫/讀片段  |                                             | `SETRANGE k 5 "abc"`；`GETRANGE k 0 4` |
 | `GETEX`                 | 取值同時改 TTL | `EX/PX`/`PERSIST`                           | `GETEX k EX 60`                       |
 
-## List（列表）
+### List（列表）
 | 指令                  | 作用           | 常用參數/選項                    | 範例                              |
 | ------------------- | ------------ | -------------------------- | ------------------------------- |
 | `LPUSH` / `RPUSH`   | 左/右推入        | 可多值                        | `LPUSH list a b c`              |
@@ -362,7 +361,7 @@ S00003 也拿到了3分
 | `LMOVE`             | 左/右移到另一 List | `LMOVE src dst LEFT RIGHT` | `LMOVE q work LEFT RIGHT`       |
 | `LPOS`              | 找到第一個匹配索引    | `RANK`、`MAXLEN`            | `LPOS list "x"`                 |
 
-## Hash（哈希表）
+### Hash（哈希表）
 | 指令                         | 作用        | 常用參數/選項              | 範例                               |
 | -------------------------- | --------- | -------------------- | -------------------------------- |
 | `HSET`                     | 設欄位       | 可多對                  | `HSET user:1 name neko age 18`   |
@@ -376,7 +375,7 @@ S00003 也拿到了3分
 | `HLEN`                     | 欄位數       |                      | `HLEN user:1`                    |
 | `HRANDFIELD`               | 隨機欄位（可回值） | `WITHVALUES`、`COUNT` | `HRANDFIELD user:1 2 WITHVALUES` |
 
-## Set（集合）
+### Set（集合）
 | 指令                         | 作用         | 常用參數/選項         | 範例                                   |
 | -------------------------- | ---------- | --------------- | ------------------------------------ |
 | `SADD` / `SREM`            | 加/刪成員      | 可多值             | `SADD s a b c`                       |
@@ -388,7 +387,7 @@ S00003 也拿到了3分
 | `SINTER`/`SUNION`/`SDIFF`  | 交並差        | `…STORE dest`   | `SINTER s1 s2`；`SINTERSTORE d s1 s2` |
 | `SSCAN`                    | 遍歷集合       | `MATCH`、`COUNT` | `SSCAN s 0 MATCH "u:*"`              |
 
-## Sorted Set（有序集合，ZSet）
+### Sorted Set（有序集合，ZSet）
 | 指令                            | 作用                 | 常用參數/選項                                      | 範例                                                        |
 | ----------------------------- | ------------------ | -------------------------------------------- | --------------------------------------------------------- |
 | `ZADD`                        | 新增/更新分數            | `NX/XX`、`CH`、`INCR`                          | `ZADD exam 99 "S00001"`；`ZADD exam INCR 3 "S00001"`       |
@@ -402,14 +401,14 @@ S00003 也拿到了3分
 | `ZINTER` / `ZUNION` / `ZDIFF` | 交並差                | `…STORE dest`、`WEIGHTS`、`AGGREGATE`          | `ZUNIONSTORE board 2 a b WEIGHTS 1 0.5`                   |
 | `ZRANGESTORE`                 | 把 range 結果存到新 ZSet |                                              | `ZRANGESTORE top exam 0 9`                                |
 
-## Pub/Sub（訂閱發布）
+### Pub/Sub（訂閱發布）
 | 指令                         | 作用             | 常用參數/選項             | 範例                                   |
 | -------------------------- | -------------- | ------------------- | ------------------------------------ |
 | `SUBSCRIBE` / `PSUBSCRIBE` | 訂閱頻道 / Pattern |                     | `SUBSCRIBE news`；`PSUBSCRIBE news.*` |
 | `PUBLISH`                  | 發布訊息           |                     | `PUBLISH news "hello"`               |
 | `PUBSUB`                   | 查詢統計           | `CHANNELS`、`NUMSUB` | `PUBSUB CHANNELS "news*"`            |
 
-## Stream（事件流，類 Kafka 小型替代）
+### Stream（事件流，類 Kafka 小型替代）
 | 指令                     | 作用         | 常用參數/選項                       | 範例                                          |
 | ---------------------- | ---------- | ----------------------------- | ------------------------------------------- |
 | `XADD`                 | 加入事件       | `*` 自動 ID、`MAXLEN ~ n`        | `XADD mystream * user neko msg hi`          |
@@ -421,14 +420,14 @@ S00003 也拿到了3分
 | `XPENDING`             | 查看掛起       | `RANGE`、`COUNT`               | `XPENDING mystream g1`                      |
 | `XDEL` / `XTRIM`       | 刪事件 / 修剪流長 | `MAXLEN/MINID`、`~`            | `XTRIM mystream MAXLEN ~ 10000`             |
 
-## Bitmap / HyperLogLog / Geo
+### Bitmap / HyperLogLog / Geo
 | 類型          | 指令                                                                 | 作用        | 範例                                                                                              |
 | ----------- | ------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------- |
 | Bitmap      | `SETBIT`/`GETBIT`、`BITCOUNT`、`BITOP`、`BITFIELD`                    | 位圖標記與統計   | `SETBIT uv 123 1`；`BITCOUNT uv`                                                                 |
 | HyperLogLog | `PFADD`、`PFCOUNT`、`PFMERGE`                                        | 近似去重計數    | `PFADD hll a b c`；`PFCOUNT hll`                                                                 |
 | Geo         | `GEOADD`、`GEOPOS`、`GEODIST`、`GEOHASH`、`GEOSEARCH`/`GEOSEARCHSTORE` | 地理座標與範圍查詢 | `GEOADD geo:shop 121.5 25.0 "store:1"`；`GEOSEARCH geo:shop FROMLONLAT 121.5 25.0 BYRADIUS 5 km` |
 
-## 交易 / 標記監控 / Lua
+### 交易 / 標記監控 / Lua
 | 指令                   | 作用         | 常用參數/選項            | 範例                                              |
 | -------------------- | ---------- | ------------------ | ----------------------------------------------- |
 | `MULTI` → … → `EXEC` | 交易         |                    | `MULTI` → `INCR a` → `INCR b` → `EXEC`          |
@@ -436,7 +435,7 @@ S00003 也拿到了3分
 | `WATCH` / `UNWATCH`  | 標記 key，樂觀鎖 |                    | `WATCH order:1`；`MULTI … EXEC`                  |
 | `EVAL` / `EVALSHA`   | 執行 Lua 腳本  | `numkeys ... args` | `EVAL "return redis.call('INCR', KEYS[1])" 1 k` |
 
-## 監控、設定、持久化、複寫與叢集
+### 監控、設定、持久化、複寫與叢集
 | 指令                          | 作用       | 常用參數/選項                                  | 範例                        |
 | --------------------------- | -------- | ---------------------------------------- | ------------------------- |
 | `INFO`                      | 伺服器狀態    | `INFO memory` 等章節                        | `INFO memory`             |

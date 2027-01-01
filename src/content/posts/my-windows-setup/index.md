@@ -1,14 +1,12 @@
 ---
 title: "我的 Windows 環境配置與 dotfiles"
 published: 2025-07-01
-description: "My Windows development environment, common configs, and dotfiles setup"
+description: "我的 Windows 開發環境、常用設定與 dotfiles"
 image: "./cover.jpg"
 tags: ["windows", "dotfiles", "setup"]
 category: "system"
 draft: false
 ---
-
-# 我的 Windows 環境配置與 dotfiles
 
 這篇文章記錄在 Windows 上的開發、美化與日常操作設定，包含 Terminal、Window Manager、任務列美化、快捷鍵等
 
@@ -45,16 +43,16 @@ winget install Microsoft.PowerToys
 其他工具：
 
 - **fzf**：請參考 [fzf GitHub](https://github.com/junegunn/fzf) 自行安裝  
-- **Zebar**：可從 [Zebar 官方](https://github.com/jaimeenahn/zebar) 取得  
+- **Zebar**：可從 [Zebar 官方](https://github.com/glzr-io/zebar) 取得  
 - **Rainmeter**：從 [Rainmeter 官網](https://www.rainmeter.net/) 下載
 
 ---
 
-## Terminal 配置 - WezTerm
+## Terminal 設定 - WezTerm
 
 我使用 [WezTerm](https://wezterm.org/) 作為主要終端，支援高刷新率、字型微調、透明背景，以下重點設定：
 
-✅ 字型：以下是`Iosevka Custom`的bulid plans:
+✅ 字型：以下是`Iosevka Custom`的 build plans：
 ```
 [buildPlans.IosevkaCustom]
 family = "Iosevka Custom"
@@ -92,22 +90,22 @@ css = "normal"
 
 ---
 
-## 窗口管理 - GlazeWM
+## 視窗管理 - GlazeWM
 
-[GlazeWM](https://github.com/glzr-io/glazewm) 是 Windows 上類似 i3wm 的平鋪式窗口管理器，支援快捷鍵快速操作：
+[GlazeWM](https://github.com/glzr-io/glazewm) 是 Windows 上類似 i3wm 的平鋪式視窗管理器，支援快捷鍵快速操作：
 
 | 快捷鍵                 | 功能說明                             |
 |------------------------|---------------------------------------|
-| `Alt + H/J/K/L`        | 窗口移動（左/下/上/右）              |
-| `Alt + Shift + H/J/K/L`| 調整窗口大小                         |
-| `Alt + U/P/I/O`        | 窗口微調大小                         |
+| `Alt + H/J/K/L`        | 視窗移動（左/下/上/右）              |
+| `Alt + Shift + H/J/K/L`| 調整視窗大小                         |
+| `Alt + U/P/I/O`        | 視窗微調大小                         |
 | `Alt + T`              | 切換為平鋪模式                       |
 | `Alt + Shift + Space`  | 切換為浮動模式                       |
 | `Alt + F`              | 切換全螢幕                           |
-| `Alt + M`              | 最小化窗口                           |
-| `Alt + Shift + Q`      | 關閉窗口                             |
+| `Alt + M`              | 最小化視窗                           |
+| `Alt + Shift + Q`      | 關閉視窗                             |
 | `Alt + 1~9`            | 切換工作區                           |
-| `Alt + Shift + 1~9`    | 將窗口移動至指定工作區               |
+| `Alt + Shift + 1~9`    | 將視窗移動至指定工作區               |
 | `Alt + Enter`          | 開啟 WezTerm                         |
 | `Alt + V`              | 切換平鋪方向                         |
 | `Alt + Shift + E`      | 安全退出 GlazeWM                     |

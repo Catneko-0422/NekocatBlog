@@ -1,14 +1,12 @@
 ---
 title: "如何安裝 Arch Linux"
 published: 2025-06-02
-description: "Quick guide to install Arch Linux"
+description: "從製作開機碟到建立使用者，一步步手動安裝 Arch Linux"
 image: "./cover.jpg"
 tags: ["os", "archlinux", "linux"]
 category: "system"
 draft: false
 ---
-
-# 從零安裝 Arch Linux
 
 ## 為什麼要安裝 Arch Linux？
 
@@ -18,8 +16,8 @@ draft: false
 
 ## 1. 製作 USB 開機碟
 
-1. 前往 [台灣交大 Arch Linux ISO鏡像站](http://linux.cs.nctu.edu.tw/archlinux/iso/) 下載最新的 Arch Linux ISO。
-2. Windows 用戶建議使用 [Rufus](https://rufus.ie/) 製作 USB 開機碟。  
+1. 前往 [陽明交大 Arch Linux ISO 鏡像站](https://archlinux.cs.nycu.edu.tw/iso/) 下載最新的 Arch Linux ISO。
+2. Windows 使用者建議使用 [Rufus](https://rufus.ie/) 製作 USB 開機碟。  
    *注意：這會清空 USB 的所有資料，請先備份。*
 
 ---
@@ -41,9 +39,9 @@ setfont iso01-12x22.psfu.gz
 ```
 > 如果找不到字型，可以使用 `ls /usr/share/kbd/consolefonts/` 查看可用字型。
 
-### 切換鍵盤配置（可選）
+### 切換鍵盤佈局（可選）
 
-* 查看所有鍵盤配置：
+* 查看所有鍵盤佈局：
   ```bash
   ls /usr/share/kbd/keymaps/**/*.map.gz | less
   ```
@@ -315,14 +313,14 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 ---
 
-# 完成安裝
+## 完成安裝
 
 Arch Linux 現已安裝完成，後續可依需求安裝桌面環境、AUR 管理工具等。  
 如需其他進階設定，建議參考官方 Wiki 或社群文件。
 
 ---
 
-# 使用 archinstall 自動安裝
+## 使用 archinstall 自動安裝
 
 自 2021 年起，官方 ISO 內建 `archinstall` 工具，提供互動式安裝方式，適合新手：
 

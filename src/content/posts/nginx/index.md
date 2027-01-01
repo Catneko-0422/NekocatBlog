@@ -1,20 +1,19 @@
 ---
 title: "Nginx 使用教學入門"
 published: 2025-09-08
-description: "Basic Nginx usage tutorial"
+description: "從零開始設定 Nginx：網頁伺服器、location、反向代理與負載平衡"
 image: "./cover.jpg"
 tags: ["nginx", "web-server", "server"]
 category: "backend"
 draft: false
 ---
 
-# Nginx 使用教學入門
 `Nginx`是一款開源的網路伺服器，能夠用於多種網路服務，包括 `HTTP 伺服器`、`反向代理伺服器`、`郵件代理伺服器`等。`Nginx` 設計之初，就專為處理**高並發**、**高流量**的網路服務所需求的需求。其高效的效能與穩定的運作，讓 `Nginx` 在全球許多知名的網站中，都有其身影。
 
-# Nginx 有什麼功用？
-`Nginx` 最主要的功能是作為網頁伺服器，處理來自網路的 `HTTP` 請求，並返回相對應的內容。另外，`Nginx` 也常常被使用為反向代理伺服器，這表示 `Nginx` 會在網站與使用者之間擔任傳遞訊息的角色，這樣可以大大提升網站的效能，以及提供更多的靈活度。此外，`Nginx` 也能提供負載均衡的服務，這樣可以幫助分散伺服器的負擔，提供更好的效能。
+## Nginx 有什麼功用？
+`Nginx` 最主要的功能是作為網頁伺服器，處理來自網路的 `HTTP` 請求，並返回相對應的內容。另外，`Nginx` 也常常被使用為反向代理伺服器，這表示 `Nginx` 會在網站與使用者之間擔任傳遞訊息的角色，這樣可以大大提升網站的效能，以及提供更多的靈活度。此外，`Nginx` 也能提供負載平衡的服務，這樣可以幫助分散伺服器的負擔，提供更好的效能。
 
-# 安裝Nginx
+## 安裝Nginx
 要開始使用 `Nginx`，我們首先需要在我們的機器上安裝 `Nginx`。
 
 在 Ubuntu 系統中，可以透過以下的命令進行安裝：
@@ -55,7 +54,7 @@ server {
 }
 ```
 
-設定完成後再瀏覽器輸入`http://localhost/`就可以看到`Nginx`開啟的網頁服務
+設定完成後在瀏覽器輸入`http://localhost/`就可以看到`Nginx`開啟的網頁服務
 ![nginx_web_view](nginx_web_view.png)
 
 每當修改了 `Nginx` 的設定檔案後，我們都需要重新載入或重啟 `Nginx`，讓新的設定生效：
@@ -65,7 +64,7 @@ $ sudo systemctl reload nginx
 $ sudo systemctl restart nginx
 ```
 
-# Web Server
+## Web Server
 首先進入`nginx`的資料夾中
 ```bash
 $ cd /etc/nginx/
@@ -73,15 +72,15 @@ $ ls -lh
 ```
 ![nginx_root](nginx_root.png)
 
-每個linux發行版的配置略有不同
+每個linux發行版的設定略有不同
 我們先關注`nginx.conf`他是`Nginx`的主設定檔
-首先先將`/etc/nginx/`裡的`nginx.conf`先轉成備份然後創建一個空的`nginx.conf`
+首先先將`/etc/nginx/`裡的`nginx.conf`先轉成備份然後建立一個空的`nginx.conf`
 ```bash
 sudo mv nginx.conf nginx.conf.bak
 touch nginx.conf
 ```
 
-我們可以使用`nginx -t`查看配置文件有沒有問題
+我們可以使用`nginx -t`查看設定檔有沒有問題
 ![nginx_-t](nginx_-t.png)
 
 這裡發現`nginx`告訴我們沒有`events`的`section`
@@ -94,15 +93,15 @@ touch nginx.conf
 events {}
 ```
 
-再次使用`nginx -t`查看配置文件有沒有問題
+再次使用`nginx -t`查看設定檔有沒有問題
 ![nginx_syntax_ok](nginx_syntax_ok.png)
 
-因為我們更改了`nginx`的配置文件所以要使用`nginx -s reload`將nginx重新加載一下
+因為我們更改了`nginx`的設定檔所以要使用`nginx -s reload`將nginx重新載入一下
 
-但是此時我們會發現`http://localhost/`的網頁無法鮺入了
-由於我們只有配置`events`沒有配置`http`服務所以才無法載入網頁服務
+但是此時我們會發現`http://localhost/`的網頁無法載入了
+由於我們只有設定`events`沒有設定`http`服務所以才無法載入網頁服務
 
-所以我們要在`nginx.conf`再加入`http模塊`並告訴模塊監聽`80 port`
+所以我們要在`nginx.conf`再加入`http`區塊並告訴它監聽`80 port`
 
 `nginx.conf`:
 ```
@@ -117,7 +116,7 @@ http {
 }
 ```
 
-更改完後記得查看有沒有錯誤跟重載`nginx`
+更改完後記得查看有沒有錯誤跟重新載入`nginx`
 ```bash
 $ nginx -t && nginx -s reload
 ```
@@ -138,10 +137,10 @@ http {
     }
 }
 ```
-使用`curl`使令訪問`localhost`查看我們返回的內容
+使用`curl`指令造訪`localhost`查看我們返回的內容
 ![nginx_http_test_curl](nginx_http_test_curl.png)
 
-現在如果我們想要將我們寫好的網頁給`nginx`進行部屬我們可以使用下面的指令創建一個存放index.html的地方
+現在如果我們想要將我們寫好的網頁給`nginx`進行部署我們可以使用下面的指令建立一個存放index.html的地方
 ```bash
 $ mkdir /var/www/localhost
 $ cd /var/www/localhost
@@ -185,7 +184,7 @@ $ vim index.html
 </body>
 </html>
 ```
-然後把`nginx.conf`的`retrun`刪除改成設定`root`
+然後把`nginx.conf`的`return`刪除改成設定`root`
 
 `nginx.conf`:
 ```
@@ -200,14 +199,14 @@ http {
     }
 }
 ```
-然後檢查重載
+然後檢查重新載入
 ```bash
 $ nginx -t && nginx -s reload
 ```
 ![nginx_http_is_running](nginx_http_is_running.png)
 
-在默認情況下`nginx`會默認指定`index.html`為默認網頁入口
-我們可以透過`index`指令來改變默認網頁入口文件
+在預設情況下`nginx`會預設指定`index.html`為預設網頁入口
+我們可以透過`index`指令來改變預設網頁入口檔案
 
 `nginx.conf`:
 ```
@@ -224,7 +223,7 @@ http {
 }
 ```
 
-在實際應用中 一個網頁會是由許多文件組成的
+在實際應用中 一個網頁會是由許多檔案組成的
 在剛剛的案例我們把範例網頁中的`css`分開
 變成
 
@@ -275,7 +274,7 @@ pre {
 ![styles_type_err](styles_type_err.png)
 
 要解決這個問題我們需要在`nginx.conf`將`/etc/nginx/mime.types`給引入
-`mime.types`文件內部定義了幾乎所有的文件種類以便網頁識別
+`mime.types`檔案內部定義了幾乎所有的檔案種類以便網頁識別
 
 `nginx.conf`:
 ```
@@ -293,14 +292,14 @@ http {
     }
 }
 ```
-檢查重載就可以發現已經可以載入`styles.css`
+檢查重新載入就可以發現已經可以載入`styles.css`
 ```bash
 $ nginx -t && nginx -s reload
 ```
 
 現在我們知道了可以使用`include`的方式將`conf`檔用不同的檔案組合起來
 那我們現在來試試看將`server`塊包成一個`conf`檔案並用`include`引入`nginx.conf`中
-在`/etc/nginx`有一個`conf.d`目錄可以放我們自定義的一些模塊
+在`/etc/nginx`有一個`conf.d`目錄可以放我們自訂的一些區塊
 
 `nginx.conf`:
 ```
@@ -327,7 +326,7 @@ server {
 
 這樣如果要改動其他設定只需改動`conf.d`內的檔案就好了
 
-# location指令
+## location指令
 我們改寫一下`/etc/nginx/conf.d/default.conf`
 
 `/etc/nginx/conf.d/default.conf`:
@@ -343,7 +342,7 @@ server {
 ```
 這樣可以更好的定義路徑
 
-當我們想要讓用戶訪問`http://localhost/app`可以訪問到`/var/www/localhost/index.html` 我們可能會寫
+當我們想要讓使用者造訪`http://localhost/app`可以存取到`/var/www/localhost/index.html` 我們可能會寫
 
 `/etc/nginx/conf.d/default.conf`:
 ```
@@ -356,7 +355,7 @@ server {
     }
 }
 ```
-但我們會發現無法訪問到`http://localhost/app`
+但我們會發現無法存取到`http://localhost/app`
 其實是因為`nginx`需要匹配到對應的資料夾內的`index.html`
 因此我們要在`/var/www/localhost`內建立`app/`後將`index.html`搬進去
 ```bash
@@ -368,16 +367,16 @@ $ mv /var/www/localhost/styles.css /var/www/localhost/app/
 我們可以用`curl`測試看看
 ![app_test](app_test.png)
 
-這裡會發現當我們訪問`http://localhost/app`時會出現錯誤
-訪問`http://localhost/app/`時則是正常的
-這是因為當我們訪問`http://localhost/app`時是在根目錄底下找`app`文件
-訪問`http://localhost/app/`則是默認找`app`目錄下的`index.html`文件
-這跟我們直接訪問`http://localhost/app/index.html`的效果是一樣的
-我們也可以在`/var/www/localhost/`底下創建`apple/index.html`
-這樣訪問`http://localhost/apple/`或`http://localhost/apple/index.html`也是可以看到的
+這裡會發現當我們造訪`http://localhost/app`時會出現錯誤
+造訪`http://localhost/app/`時則是正常的
+這是因為當我們造訪`http://localhost/app`時是在根目錄底下找`app`檔案
+造訪`http://localhost/app/`則是預設找`app`目錄下的`index.html`檔案
+這跟我們直接造訪`http://localhost/app/index.html`的效果是一樣的
+我們也可以在`/var/www/localhost/`底下建立`apple/index.html`
+這樣造訪`http://localhost/apple/`或`http://localhost/apple/index.html`也是可以看到的
 
-這樣有一個問題是可能將將不必要的文件公開給其他人看到
-因此我們可以使用匹配符來指定使用者一定要訪問`app/index.html`才能看到網頁
+這樣有一個問題是可能將不必要的檔案公開給其他人看到
+因此我們可以使用匹配符來指定使用者一定要造訪`app/index.html`才能看到網頁
 
 `/etc/nginx/conf.d/default.conf`:
 ```
@@ -391,9 +390,9 @@ server {
 }
 ```
 
-這樣使用者就只能訪問`http://localhost/app/index.html`來取得網頁內容
+這樣使用者就只能造訪`http://localhost/app/index.html`來取得網頁內容
 但我們會發現到使用者只能獲取`html`無法取得`css`
-這樣的做法導致我們的配置很不靈活 這時我們就可以使用正則表達式了
+這樣的做法導致我們的設定很不靈活 這時我們就可以使用正規表示式了
 我們可以先來看一個簡單的例子 等等再解決我們`css`無法載入的問題
 
 譬如說我們在`/var/www/localhost/videos`有20部影片想要對外公開裡面的15部
@@ -427,10 +426,10 @@ server {
     }
 }
 ```
-以下是正則表達式的一些解釋:
+以下是正規表示式的一些解釋:
 1. `~`
-   - 在 `location` 裡，`~` 代表「使用正則表達式，大小寫敏感」。
-   - 如果寫 `~*`，則是不分大小寫。(但是在用戶實際訪問網址還是要正確輸入大小寫)
+   - 在 `location` 裡，`~` 代表「使用正規表示式，大小寫敏感」。
+   - 如果寫 `~*`，則是不分大小寫。(但是在使用者實際造訪網址還是要正確輸入大小寫)
 2. `^/app/`
    - `^` 表示字串開頭要符合。
    - `/app/` 就是要求 URL 必須以 `/app/` 開始。
@@ -457,12 +456,12 @@ server {
    - 代表字串結尾。
         也就是說 URL 必須完整符合這個規則，不會允許後面再跟多的東西。
 
-### 臨時重定向
+### 臨時重新導向
 我們在實際案例中可能會有網頁正在維護或暫時搬家的情況
-這種時候就可以使用臨時重定向
-總之臨時重定向的意思就是這個資源**暫時**不在原本的 URL，請去另一個 URL 拿吧
+這種時候就可以使用臨時重新導向
+總之臨時重新導向的意思就是這個資源**暫時**不在原本的 URL，請去另一個 URL 拿吧
 
-我們可以讓用戶訪問`http://localhost/temp`時臨時重定向成`http://localhost/app/index.html`
+我們可以讓使用者造訪`http://localhost/temp`時臨時重新導向成`http://localhost/app/index.html`
 以下是範例
 
 `/etc/nginx/conf.d/default.conf`:
@@ -480,8 +479,8 @@ server {
 ```
 ![redirect_page](redirect_page.png)
 
-雖然這樣可以符合我們的需求但是在網頁效能看來這種寫法會比較慢一點 因為用以上的方法會導致在用戶端瀏覽器再發一次請求
-我們可以使用另一種比較快的方法 讓伺服器內部直接改路徑 不用讓用戶瀏覽器再發一次請求
+雖然這樣可以符合我們的需求但是在網頁效能看來這種寫法會比較慢一點 因為用以上的方法會導致在使用者端瀏覽器再發一次請求
+我們可以使用另一種比較快的方法 讓伺服器內部直接改路徑 不用讓使用者瀏覽器再發一次請求
 
 `/etc/nginx/conf.d/default.conf`:
 ```
@@ -495,7 +494,7 @@ server {
 }
 ```
 
-我們可以結合`try_files $uri`讓`nginx`找不到文件時可以導向到404頁面 如果有找到的話就導向到`index.html`
+我們可以結合`try_files $uri`讓`nginx`找不到檔案時可以導向到404頁面 如果有找到的話就導向到`index.html`
 
 `/etc/nginx/conf.d/default.conf`:
 ```
@@ -521,12 +520,12 @@ server {
 
 ![try_files_404](try_files_404.png)
 
-我們可以看到在訪問`localhost/app/index.html`跟`localhost/app/`時`X-debug-uri`都會自動匹配`/app/index.html` 這是因為我們在`try_files`加上`$uri`跟`$uri/`還有我們前面定義的`index index.html`
-當我們訪問一個不存在的頁面(如`localhost/app/animal.html`) `try_files`會丟出我們設定的第三個參數`=404`使網頁導向到`404`頁面
+我們可以看到在造訪`localhost/app/index.html`跟`localhost/app/`時`X-debug-uri`都會自動匹配`/app/index.html` 這是因為我們在`try_files`加上`$uri`跟`$uri/`還有我們前面定義的`index index.html`
+當我們造訪一個不存在的頁面(如`localhost/app/animal.html`) `try_files`會丟出我們設定的第三個參數`=404`使網頁導向到`404`頁面
 
-在返回`404`後其實我們可以發現這個`404`頁面是`nginx`的默認畫面 那麼要如何修改成自訂義的畫面呢?
+在返回`404`後其實我們可以發現這個`404`頁面是`nginx`的預設畫面 那麼要如何修改成自訂義的畫面呢?
 
-我們可以在存放html的文件夾內創建一個404.html的文件
+我們可以在存放html的資料夾內建立一個404.html的檔案
 然後在`/etc/nginx/conf.d/default.conf`裡這樣寫
 
 `/etc/nginx/conf.d/default.conf`:
@@ -548,15 +547,15 @@ server {
 
 這樣我們就可以訂製自己的`404`頁面了
 
-# 反向代理
-當今天你有兩個不同的項目開在不同的端口上
-例如今天你有兩個`nextjs`項目一個叫做`next1`一個叫做`next2`
-那麼我們今天想要讓使用者透過網址控制流量導向哪一個項目
+## 反向代理
+當今天你有兩個不同的專案開在不同的連接埠上
+例如今天你有兩個`nextjs`專案一個叫做`next1`一個叫做`next2`
+那麼我們今天想要讓使用者透過網址控制流量導向哪一個專案
 
 假設我們在`next1`的`next.config.mjs`設定`basePatch`為`/nextapp1`
 然後`next2`的`next.config.mjs`設定`basePatch`為`/nextapp2`
 
-再來讓`next1`跟`next2`分別運行在`localhost:3000`跟`localhost:3001`端口
+再來讓`next1`跟`next2`分別執行在`localhost:3000`跟`localhost:3001`連接埠
 
 然後我們到`/etc/nginx/conf.d/default.conf`裡這樣寫
 
@@ -580,16 +579,16 @@ server {
 }
 ```
 
-這樣透過不同的路徑就可以被引導到不同的項目了
+這樣透過不同的路徑就可以被引導到不同的專案了
 在實戰中我們還可以透過不同的server_name反向代理到不同的後端技術中
 
-# 負載均衡
+## 負載平衡
 
-當你的網站流量變多時，你可能會增加你的服務器進行一個分流的動作
-這裡就可以使用到`nginx`的負載均衡功能了
+當你的網站流量變多時，你可能會增加你的伺服器進行一個分流的動作
+這裡就可以使用到`nginx`的負載平衡功能了
 
-我們要把剛剛的`nextapp1`跟`nextapp2`作為兩個負載服務器使用
-一樣還是分別開在`localhost:3000`跟`localhost:3001`端口
+我們要把剛剛的`nextapp1`跟`nextapp2`作為兩個負載伺服器使用
+一樣還是分別開在`localhost:3000`跟`localhost:3001`連接埠
 可以在`/etc/nginx/conf.d/default.conf`裡這樣寫
 
 `/etc/nginx/conf.d/default.conf`:
@@ -613,9 +612,9 @@ server {
 }
 ```
 
-這樣`nginx`就會隨機分配流量給負載服務器了
-但是當我們今天有兩台配置不一樣的主機 例如一台是高配置另一台則是低配置
-那我們可以使用`weight`來設定每台服務器分配的流量
+這樣`nginx`就會隨機分配流量給負載伺服器了
+但是當我們今天有兩台規格不一樣的主機 例如一台是高規格另一台則是低規格
+那我們可以使用`weight`來設定每台伺服器分配的流量
 
 `/etc/nginx/conf.d/default.conf`:
 ```
