@@ -273,8 +273,8 @@ export default defineConfig({
 		build: {
 			// 靜態資源處理優化，防止小圖片轉 base64 導致 HTML 體積過大
 			assetsInlineLimit: 4096,
-			// CSS 代碼分割
-			cssCodeSplit: true,
+			// 全站共用一份 CSS：分頁內嵌的樣式在 swup 換頁時順序會錯亂，導致排版壞掉
+			cssCodeSplit: false,
 			cssMinify: "esbuild",
 			// 內聯小型 CSS 文件以減少網絡請求
 			inlineStylesheets: "auto",

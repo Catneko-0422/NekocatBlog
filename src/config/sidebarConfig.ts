@@ -99,9 +99,9 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 
 	// 側欄組件佈局配置
 	components: {
-		left: ["profile", "tags", "card-toc"],
-		right: ["site-stats", "categories"],
-		drawer: ["profile", "categories", "tags"],
+		left: ["profile", "announcement", "tags", "card-toc"],
+		right: ["site-stats", "calendar", "categories", "music-sidebar"],
+		drawer: ["profile", "announcement", "music-sidebar", "categories", "tags"],
 	},
 
 	// 默認動畫配置
