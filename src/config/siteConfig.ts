@@ -1,7 +1,7 @@
 import type { SiteConfig } from "../types/config";
 
 // 定義站點語言
-const SITE_LANG = "en"; // 語言代碼，例如：'en', 'zh_CN', 'ja' 等。
+const SITE_LANG = "zh_TW"; // 語言代碼，例如：'en', 'zh_CN', 'ja' 等。
 
 export const siteConfig: SiteConfig = {
 	title: "Nekocat's Blog",
@@ -141,9 +141,9 @@ export const siteConfig: SiteConfig = {
 			title: "Nekocat's Blog",
 			switchable: true,
 
-			subtitle: ["NYUST Computer Science Student", "Welcome to my blog"],
+			subtitle: ["雲林科技大學 資管系 AI 專班", "Welcome to my blog"],
 			typewriter: {
-				enable: true, // 啓用副標題打字機效果
+				enable: false, // 啓用副標題打字機效果
 
 				speed: 100, // 打字速度（毫秒）
 				deleteSpeed: 50, // 刪除速度（毫秒）

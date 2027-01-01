@@ -4,7 +4,7 @@ import type { ProfileConfig } from "../types/config";
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/avatar.jpg", // 相對於 /src 目錄。如果以 '/' 開頭，則相對於 /public 目錄
 	name: "Nekocat",
-	bio: "NYUST Computer Science Student",
+	bio: "雲林科技大學 資管系 AI 專班",
 	typewriter: {
 		enable: false, // 啓用個人簡介打字機效果
 		speed: 80, // 打字速度（毫秒）

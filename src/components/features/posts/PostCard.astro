@@ -162,7 +162,7 @@ const homeContent = getPostHomeContent(
 					src={image}
 					basePath={getFileDirFromPath(entry.filePath || "")}
 					alt="Cover Image of the Post"
-					class="w-full h-full"
+					class="post-cover w-full h-full"
 					widths={[200, 400, 800]}
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 				/>
@@ -194,3 +194,12 @@ const homeContent = getPostHomeContent(
 </div>
 
 <style define:vars={{ coverWidth }}></style>
+<style is:global>
+	/* 封面大多是技術 logo，完整顯示不要裁切 */
+	.post-cover {
+		background: white;
+	}
+	.post-cover img {
+		object-fit: contain !important;
+	}
+</style>

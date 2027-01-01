@@ -132,6 +132,12 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
+			name: "個人網站",
+			url: "https://www.nekocat.cc",
+			external: true,
+			icon: "material-symbols:language",
+		},
+		{
 			name: "GitHub",
 			url: "https://github.com/Catneko-0422",
 			external: true,
