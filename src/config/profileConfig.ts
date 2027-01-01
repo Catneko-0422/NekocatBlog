@@ -33,7 +33,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "Email",
 			icon: "material-symbols:mail-outline",
-			url: "mailto:linyian0422@gmail.com",
+			url: "mailto:linyian0422mail@proton.me",
 		},
 	],
 };
